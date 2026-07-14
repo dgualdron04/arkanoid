@@ -119,6 +119,22 @@ canvas.addEventListener( 'mousemove', ( e ) => {
   clampPaddle();
 } );
 
+canvas.addEventListener( 'click', ( e ) => {
+  const rect = canvas.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const clickY = e.clientY - rect.top;
+
+  if (
+    clickX >= MUTE_BUTTON.x &&
+    clickX <= MUTE_BUTTON.x + MUTE_BUTTON.width &&
+    clickY >= MUTE_BUTTON.y &&
+    clickY <= MUTE_BUTTON.y + MUTE_BUTTON.height
+  ) {
+    state.muted = !state.muted;
+    saveMutedPreference( state.muted );
+  }
+} );
+
 function clampPaddle() {
   const paddle = state.paddle;
   if ( paddle.x < 0 ) paddle.x = 0;
