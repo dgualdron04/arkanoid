@@ -319,6 +319,10 @@ function loop() {
     updateBall();
     updateBlocks();
     updateExplosions();
+
+    if ( state.pendingVictory && state.explosions.length === 0 ) {
+      endGame( true );
+    }
   }
   draw();
   requestAnimationFrame( loop );
