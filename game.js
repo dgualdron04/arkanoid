@@ -264,8 +264,21 @@ function drawHUD() {
   ctx.textAlign = 'center';
   ctx.fillText( `High Score: ${ state.highScore }`, canvas.width / 2, 10 );
 
-  ctx.textAlign = 'right';
-  ctx.fillText( `Lives: ${ state.lives }`, canvas.width - 10, 10 );
+  drawLivesIcons();
+}
+
+const LIVES_ICON_SIZE = 16;
+const LIVES_ICON_GAP = 6;
+
+function drawLivesIcons() {
+  const size = LIVES_ICON_SIZE;
+  let x = canvas.width - 10 - size;
+  const y = 8;
+
+  for ( let i = 0; i < state.lives; i++ ) {
+    drawSprite( ctx, 'ball', x, y, size, size );
+    x -= size + LIVES_ICON_GAP;
+  }
 }
 
 function draw() {
