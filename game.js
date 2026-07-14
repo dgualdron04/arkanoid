@@ -249,6 +249,15 @@ function showOverlay() {
   overlay.hidden = false;
 }
 
+function showLevelCompleteOverlay() {
+  state.pendingVictory = false;
+
+  overlayMessage.textContent = `Nivel ${ state.level } completado`;
+  overlayScore.textContent = `Puntaje: ${ state.score }`;
+  restartButton.hidden = true;
+  overlay.hidden = false;
+}
+
 function resetGame() {
   state.score = 0;
   state.lives = 3;
@@ -406,7 +415,11 @@ function loop() {
     updateExplosions();
 
     if ( state.pendingVictory && state.explosions.length === 0 ) {
-      endGame( true );
+      if ( state.level === LEVELS.length ) {
+        endGame( true );
+      } else {
+        showLevelCompleteOverlay();
+      }
     }
   }
   draw();
