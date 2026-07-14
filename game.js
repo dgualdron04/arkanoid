@@ -31,7 +31,6 @@ const LEVELS = [
 const MUTE_BUTTON = { x: 10, y: 30, width: 110, height: 20 };
 
 const BLOCK_COLS = 10;
-const BLOCK_ROWS = 6;
 const BLOCK_CELL_WIDTH = canvas.width / BLOCK_COLS;
 const BLOCK_CELL_HEIGHT = 28;
 const BLOCK_WIDTH = 72;
@@ -39,9 +38,9 @@ const BLOCK_HEIGHT = 24;
 const BLOCK_TOP_OFFSET = 50;
 const BLOCK_ROW_COLORS = [ 'red', 'yellow', 'green', 'cyan', 'magenta', 'hotpink' ];
 
-function generateBlocks() {
+function generateBlocks( rows ) {
   const blocks = [];
-  for ( let row = 0; row < BLOCK_ROWS; row++ ) {
+  for ( let row = 0; row < rows; row++ ) {
     for ( let col = 0; col < BLOCK_COLS; col++ ) {
       blocks.push( {
         x: col * BLOCK_CELL_WIDTH + ( BLOCK_CELL_WIDTH - BLOCK_WIDTH ) / 2,
@@ -56,7 +55,7 @@ function generateBlocks() {
   return blocks;
 }
 
-state.blocks = generateBlocks();
+state.blocks = generateBlocks( LEVELS[ state.level - 1 ].rows );
 
 const HIGH_SCORE_KEY = 'arkanoid:highScore:v1';
 
@@ -253,7 +252,7 @@ function showOverlay() {
 function resetGame() {
   state.score = 0;
   state.lives = 3;
-  state.blocks = generateBlocks();
+  state.blocks = generateBlocks( LEVELS[ state.level - 1 ].rows );
   state.explosions = [];
   state.gameEnded = false;
   state.won = false;
