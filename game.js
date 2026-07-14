@@ -92,6 +92,14 @@ function saveMutedPreference( value ) {
 
 state.muted = loadMutedPreference();
 
+function playSound( src ) {
+  if ( state.muted ) return;
+
+  const audio = new Audio( src );
+  audio.volume = 1.0;
+  audio.play().catch( () => {} );
+}
+
 const PADDLE_SPEED = 6;
 
 const keys = { ArrowLeft: false, ArrowRight: false };
