@@ -213,6 +213,18 @@ function resetGame() {
 
 restartButton.addEventListener( 'click', resetGame );
 
+overlay.addEventListener( 'click', () => {
+  if ( state.started ) return;
+
+  overlay.hidden = true;
+  overlayScore.hidden = false;
+  restartButton.hidden = false;
+  state.started = true;
+
+  attachBallToPaddle();
+  setTimeout( launchBall, LAUNCH_DELAY );
+} );
+
 const BLOCK_SCORE = 10;
 
 function circleRectIntersects( circle, rect ) {
