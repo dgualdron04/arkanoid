@@ -153,7 +153,6 @@ function updatePaddle() {
   clampPaddle();
 }
 
-const BALL_SPEED = 4;
 const BALL_GAP_ABOVE_PADDLE = 30;
 const LAUNCH_DELAY = 1000;
 
@@ -168,9 +167,10 @@ function attachBallToPaddle() {
 
 function launchBall() {
   const ball = state.ball;
+  const ballSpeed = LEVELS[ state.level - 1 ].ballSpeed;
   ball.launched = true;
-  ball.dx = BALL_SPEED;
-  ball.dy = BALL_SPEED;
+  ball.dx = ballSpeed;
+  ball.dy = ballSpeed;
 }
 
 function updateBall() {
