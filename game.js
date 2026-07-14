@@ -126,6 +126,17 @@ function updateBall() {
     ball.y = paddle.y - ball.radius;
     ball.dy = -ball.dy;
   }
+
+  if ( ball.y - ball.radius > canvas.height ) {
+    loseLife();
+  }
+}
+
+function loseLife() {
+  state.lives -= 1;
+  state.ball.launched = false;
+  attachBallToPaddle();
+  setTimeout( launchBall, LAUNCH_DELAY );
 }
 
 const BLOCK_SCORE = 10;
@@ -173,11 +184,15 @@ function drawBlocks() {
   }
 }
 
-function drawScore() {
+function drawHUD() {
   ctx.fillStyle = '#ffffff';
   ctx.font = '16px sans-serif';
   ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
   ctx.fillText( `Score: ${ state.score }`, 10, 10 );
+
+  ctx.textAlign = 'right';
+  ctx.fillText( `Lives: ${ state.lives }`, canvas.width - 10, 10 );
 }
 
 function draw() {
@@ -190,7 +205,7 @@ function draw() {
   const ball = state.ball;
   drawSprite( ctx, 'ball', ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2 );
 
-  drawScore();
+  drawHUD();
 }
 
 function loop() {
