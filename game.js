@@ -4,6 +4,7 @@ const ctx = canvas.getContext( '2d' );
 const overlay = document.getElementById( 'overlay' );
 const overlayMessage = document.getElementById( 'overlay-message' );
 const overlayScore = document.getElementById( 'overlay-score' );
+const restartButton = document.getElementById( 'restart-button' );
 
 const state = {
   paddle: { x: 350, y: 570, width: 100, height: 20 },
@@ -187,6 +188,22 @@ function showOverlay() {
   overlayScore.textContent = `Puntaje final: ${ state.score }`;
   overlay.hidden = false;
 }
+
+function resetGame() {
+  state.score = 0;
+  state.lives = 3;
+  state.blocks = generateBlocks();
+  state.gameEnded = false;
+  state.won = false;
+
+  state.ball.launched = false;
+  attachBallToPaddle();
+  setTimeout( launchBall, LAUNCH_DELAY );
+
+  overlay.hidden = true;
+}
+
+restartButton.addEventListener( 'click', resetGame );
 
 const BLOCK_SCORE = 10;
 
