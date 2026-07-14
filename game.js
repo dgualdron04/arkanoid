@@ -1,6 +1,10 @@
 const canvas = document.getElementById( 'game' );
 const ctx = canvas.getContext( '2d' );
 
+const overlay = document.getElementById( 'overlay' );
+const overlayMessage = document.getElementById( 'overlay-message' );
+const overlayScore = document.getElementById( 'overlay-score' );
+
 const state = {
   paddle: { x: 350, y: 570, width: 100, height: 20 },
   ball: { x: 400, y: 540, dx: 4, dy: -4, radius: 8, launched: false },
@@ -136,7 +140,25 @@ function loseLife() {
   state.lives -= 1;
   state.ball.launched = false;
   attachBallToPaddle();
+
+  if ( state.lives <= 0 ) {
+    endGame( false );
+    return;
+  }
+
   setTimeout( launchBall, LAUNCH_DELAY );
+}
+
+function endGame( won ) {
+  state.gameEnded = true;
+  state.won = won;
+  showOverlay();
+}
+
+function showOverlay() {
+  overlayMessage.textContent = state.won ? '¡Ganaste!' : 'Game Over';
+  overlayScore.textContent = `Puntaje final: ${ state.score }`;
+  overlay.hidden = false;
 }
 
 const BLOCK_SCORE = 10;
@@ -171,6 +193,10 @@ function updateBlocks() {
       ball.dx = -ball.dx;
     } else {
       ball.dy = -ball.dy;
+    }
+
+    if ( state.blocks.every( ( b ) => !b.alive ) ) {
+      endGame( true );
     }
 
     break;
@@ -209,9 +235,11 @@ function draw() {
 }
 
 function loop() {
-  updatePaddle();
-  updateBall();
-  updateBlocks();
+  if ( !state.gameEnded ) {
+    updatePaddle();
+    updateBall();
+    updateBlocks();
+  }
   draw();
   requestAnimationFrame( loop );
 }
