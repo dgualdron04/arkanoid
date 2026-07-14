@@ -260,6 +260,12 @@ function updateBlocks() {
   }
 }
 
+function updateExplosions() {
+  state.explosions = state.explosions.filter(
+    ( explosion ) => Date.now() - explosion.startTime < EXPLOSION_DURATION
+  );
+}
+
 function drawBlocks() {
   for ( const block of state.blocks ) {
     if ( !block.alive ) continue;
@@ -312,6 +318,7 @@ function loop() {
     updatePaddle();
     updateBall();
     updateBlocks();
+    updateExplosions();
   }
   draw();
   requestAnimationFrame( loop );
