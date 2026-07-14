@@ -391,6 +391,9 @@ function drawHUD() {
   ctx.textAlign = 'center';
   ctx.fillText( `High Score: ${ state.highScore }`, canvas.width / 2, 10 );
 
+  ctx.textAlign = 'right';
+  ctx.fillText( `Nivel: ${ state.level }/${ LEVELS.length }`, canvas.width - 10, MUTE_BUTTON.y );
+
   drawLivesIcons();
 }
 
