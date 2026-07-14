@@ -1,6 +1,6 @@
 # SPEC 03 — Sonido
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** [[01-mvp-jugable]], [[02-explosion-bloques]] (requiere el loop de juego, colisiones y explosiones ya implementados)
 > **Date:** 2026-07-14
 > **Objective:** Agregar sonido de rebote y de rotura de bloques (`ball-bounce.mp3`, `break-sound.mp3`) con un botón de mute persistente, resolviendo la restricción de autoplay del navegador mediante una pantalla de "Click para empezar" antes del primer lanzamiento automático de la bola.

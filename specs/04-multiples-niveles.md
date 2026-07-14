@@ -1,6 +1,6 @@
 # SPEC 04 — Múltiples niveles
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** [[01-mvp-jugable]], [[02-explosion-bloques]] (requiere el sistema de bloques, colisión, puntaje y explosiones ya implementados)
 > **Date:** 2026-07-14
 > **Objective:** Agregar 3 niveles jugables en secuencia (10×6, 10×7, 10×8 bloques, con velocidad de bola creciente), mostrando un overlay de "Nivel X completado" entre niveles y manteniendo vidas y puntaje acumulados, hasta la victoria final tras el tercer nivel.

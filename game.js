@@ -17,7 +17,11 @@ const state = {
   gameEnded: false,
   won: false,
   pendingVictory: false,
+  muted: false,
+  started: false,
 };
+
+const MUTE_BUTTON = { x: 10, y: 30, width: 110, height: 20 };
 
 const BLOCK_COLS = 10;
 const BLOCK_ROWS = 6;
@@ -343,6 +347,11 @@ function loop() {
 
 loadSpritesheet( () => {
   attachBallToPaddle();
-  setTimeout( launchBall, LAUNCH_DELAY );
+
+  overlayMessage.textContent = 'Click para empezar';
+  overlayScore.hidden = true;
+  restartButton.hidden = true;
+  overlay.hidden = false;
+
   loop();
 } );
