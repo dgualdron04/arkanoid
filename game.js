@@ -165,14 +165,17 @@ function updateBall() {
   if ( ball.x - ball.radius < 0 ) {
     ball.x = ball.radius;
     ball.dx = -ball.dx;
+    playSound( 'assets/sounds/ball-bounce.mp3' );
   } else if ( ball.x + ball.radius > canvas.width ) {
     ball.x = canvas.width - ball.radius;
     ball.dx = -ball.dx;
+    playSound( 'assets/sounds/ball-bounce.mp3' );
   }
 
   if ( ball.y - ball.radius < 0 ) {
     ball.y = ball.radius;
     ball.dy = -ball.dy;
+    playSound( 'assets/sounds/ball-bounce.mp3' );
   }
 
   const paddle = state.paddle;
@@ -185,6 +188,7 @@ function updateBall() {
   ) {
     ball.y = paddle.y - ball.radius;
     ball.dy = -ball.dy;
+    playSound( 'assets/sounds/ball-bounce.mp3' );
   }
 
   if ( ball.y - ball.radius > canvas.height ) {
