@@ -24,7 +24,7 @@ const state = {
 };
 
 const LEVELS = [
-  { rows: 6, ballSpeed: 4 },
+  { rows: 6, ballSpeed: 2 },
   { rows: 7, ballSpeed: 5 },
   { rows: 8, ballSpeed: 6 },
 ];

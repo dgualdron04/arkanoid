@@ -1,6 +1,6 @@
 # SPEC 04 — Múltiples niveles
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** [[01-mvp-jugable]], [[02-explosion-bloques]] (requiere el sistema de bloques, colisión, puntaje y explosiones ya implementados)
 > **Date:** 2026-07-14
 > **Objective:** Agregar 3 niveles jugables en secuencia (10×6, 10×7, 10×8 bloques, con velocidad de bola creciente), mostrando un overlay de "Nivel X completado" entre niveles y manteniendo vidas y puntaje acumulados, hasta la victoria final tras el tercer nivel.
@@ -9,7 +9,7 @@
 
 **In:**
 
-- 3 niveles jugables en secuencia, definidos como datos: nivel 1 (10 columnas × 6 filas, `BALL_SPEED = 4`, igual que el comportamiento actual), nivel 2 (10×7, `BALL_SPEED = 5`), nivel 3 (10×8, `BALL_SPEED = 6`).
+- 3 niveles jugables en secuencia, definidos como datos: nivel 1 (10 columnas × 6 filas, `BALL_SPEED = 2`), nivel 2 (10×7, `BALL_SPEED = 5`), nivel 3 (10×8, `BALL_SPEED = 6`).
 - El patrón de colores de cada nivel reutiliza el mismo array cíclico `BLOCK_ROW_COLORS` ya existente (`color = BLOCK_ROW_COLORS[row % BLOCK_ROW_COLORS.length]`), aplicado sobre el número de filas de cada nivel.
 - Al destruir todos los bloques de un nivel que **no** es el último, se espera a que terminen las explosiones activas (igual que en [[02-explosion-bloques]]) y luego se muestra el overlay reutilizado con el mensaje "Nivel X completado" y el puntaje acumulado (`overlayScore`), ocultando el botón de reinicio. Un click en cualquier lugar del overlay lo oculta y carga el siguiente nivel (nuevo grid de bloques, bola reubicada en su posición de espera, mismo delay de 1s antes de caer).
 - Vidas y puntaje se mantienen (no se reinician) al pasar de un nivel a otro.
@@ -30,7 +30,7 @@
 ```js
 // Definición de niveles (game.js)
 const LEVELS = [
-  { rows: 6, ballSpeed: 4 },
+  { rows: 6, ballSpeed: 2 },
   { rows: 7, ballSpeed: 5 },
   { rows: 8, ballSpeed: 6 },
 ];
@@ -55,28 +55,28 @@ Convenciones:
 4. En el chequeo de `loop()` (`state.pendingVictory && state.explosions.length === 0`), separar en dos casos: si `state.level === LEVELS.length`, llamar `endGame(true)` como hasta ahora; si no, llamar a una nueva función `showLevelCompleteOverlay()` que muestra el overlay reutilizado con `overlayMessage.textContent = 'Nivel ' + state.level + ' completado'`, `overlayScore.textContent` con el puntaje acumulado, oculta `restartButton`, y resetea `state.pendingVictory = false`. Test manual: completar el nivel 1, ver el overlay de "Nivel 1 completado" con el puntaje, sin botón de reinicio.
 5. Agregar un listener de click en `overlay`, activo solo cuando el overlay está en modo "nivel completado" (por ejemplo un flag `state.awaitingNextLevel`), que oculta el overlay, restaura la visibilidad de `restartButton`, incrementa `state.level`, regenera `state.blocks` con `generateBlocks(LEVELS[state.level - 1].rows)`, reubica la bola en espera (`attachBallToPaddle()`) y programa `setTimeout(launchBall, LAUNCH_DELAY)`. Test manual: click en el overlay de nivel completado, ver el nuevo grid (10×7) y la bola cayendo a la nueva velocidad tras 1s.
 6. Dibujar "Nivel: X/3" en `drawHUD()`, debajo del texto de Score. Test manual: ver el indicador de nivel actualizarse correctamente al pasar de nivel.
-7. Confirmar que `resetGame()` restablece `state.level = 1` y regenera los bloques del nivel 1 (10×6). Test manual: perder todas las vidas en el nivel 2 o 3, click en reiniciar, y confirmar que la nueva partida arranca en el nivel 1 con 6 filas y `BALL_SPEED` original.
+7. Confirmar que `resetGame()` restablece `state.level = 1` y regenera los bloques del nivel 1 (10×6). Test manual: perder todas las vidas en el nivel 2 o 3, click en reiniciar, y confirmar que la nueva partida arranca en el nivel 1 con 6 filas y `BALL_SPEED = 2`.
 8. Partida completa de punta a punta: superar los 3 niveles en sucesión y confirmar que el overlay "¡Ganaste!" aparece únicamente después de destruir todos los bloques del nivel 3, no antes. Test manual descrito arriba.
 
 ## Acceptance criteria
 
-- [ ] El nivel 1 se ve y comporta exactamente igual que antes de este spec (10×6 bloques, velocidad de bola original).
-- [ ] Al destruir todos los bloques del nivel 1, tras esperar la última animación de explosión, aparece el overlay "Nivel 1 completado" con el puntaje acumulado, sin botón de reinicio.
-- [ ] Un click en el overlay de nivel completado oculta el overlay y carga el nivel 2 (10×7 bloques), con la bola reapareciendo en su posición de espera y cayendo tras 1s a la nueva velocidad (`BALL_SPEED = 5`).
-- [ ] Las vidas y el puntaje del nivel anterior se mantienen intactos al pasar al nivel 2 (no se reinician).
-- [ ] El mismo flujo se repite al completar el nivel 2 hacia el nivel 3 (10×8 bloques, `BALL_SPEED = 6`).
-- [ ] Al destruir todos los bloques del nivel 3, aparece el overlay final "¡Ganaste!" con el puntaje final y el botón de reinicio (comportamiento ya existente, sin overlay de "nivel completado" intermedio).
-- [ ] Perder todas las vidas en cualquier nivel (1, 2 o 3) muestra el overlay de "Game Over" con el puntaje final, igual que hoy.
-- [ ] El HUD muestra "Nivel: X/3" debajo del Score, actualizado correctamente en cada nivel.
-- [ ] El botón de reinicio, tanto desde "Game Over" como desde "¡Ganaste!", siempre arranca una nueva partida desde el nivel 1, con vidas y puntaje en cero.
-- [ ] No hay errores en la consola del navegador durante una partida completa (los 3 niveles, victoria final, y también un intento de Game Over a mitad de un nivel).
+- [x] El nivel 1 muestra 10×6 bloques con `BALL_SPEED = 2`.
+- [x] Al destruir todos los bloques del nivel 1, tras esperar la última animación de explosión, aparece el overlay "Nivel 1 completado" con el puntaje acumulado, sin botón de reinicio.
+- [x] Un click en el overlay de nivel completado oculta el overlay y carga el nivel 2 (10×7 bloques), con la bola reapareciendo en su posición de espera y cayendo tras 1s a la nueva velocidad (`BALL_SPEED = 5`).
+- [x] Las vidas y el puntaje del nivel anterior se mantienen intactos al pasar al nivel 2 (no se reinician).
+- [x] El mismo flujo se repite al completar el nivel 2 hacia el nivel 3 (10×8 bloques, `BALL_SPEED = 6`).
+- [x] Al destruir todos los bloques del nivel 3, aparece el overlay final "¡Ganaste!" con el puntaje final y el botón de reinicio (comportamiento ya existente, sin overlay de "nivel completado" intermedio).
+- [x] Perder todas las vidas en cualquier nivel (1, 2 o 3) muestra el overlay de "Game Over" con el puntaje final, igual que hoy.
+- [x] El HUD muestra "Nivel: X/3" debajo del Score, actualizado correctamente en cada nivel.
+- [x] El botón de reinicio, tanto desde "Game Over" como desde "¡Ganaste!", siempre arranca una nueva partida desde el nivel 1, con vidas y puntaje en cero.
+- [x] No hay errores en la consola del navegador durante una partida completa (los 3 niveles, victoria final, y también un intento de Game Over a mitad de un nivel).
 
 ## Decisions
 
 - **Sí:** 3 niveles fijos, definidos como datos (`LEVELS`), no generados proceduralmente. Razón: pedido explícito del usuario, alcance acotado y simple de mantener.
 - **Sí:** cada nivel agrega una fila extra (10×6, 10×7, 10×8) en vez de mantener el mismo grid. Razón: elegido explícitamente por el usuario para dar progresión de dificultad además de la velocidad.
 - **Sí:** el patrón de colores reutiliza el array cíclico `BLOCK_ROW_COLORS` existente para las filas de cada nivel, sin definir paletas nuevas por nivel. Razón: pedido explícito del usuario, evita trabajo de diseño adicional y mantiene consistencia visual.
-- **Sí:** incremento de velocidad de bola lineal (+1 por nivel: 4, 5, 6). Razón: pedido explícito del usuario, simple de razonar y de ajustar a futuro si hace falta.
+- **Sí:** velocidades de bola por nivel: 2, 5, 6. Razón: pedido explícito del usuario durante la implementación (nivel 1 debía sentirse más lento que el `BALL_SPEED = 4` original); no sigue una progresión lineal estricta, pero mantiene nivel 2 y 3 sin cambios respecto a la propuesta inicial.
 - **Sí:** vidas y puntaje se mantienen entre niveles (no se reinician). Razón: pedido explícito del usuario; una partida se siente continua en vez de "3 partidas separadas".
 - **Sí:** overlay de "Nivel X completado" reutiliza el mismo `div#overlay` que el overlay de fin de partida, ocultando el botón de reinicio. Razón: mantiene un único patrón de overlay en el proyecto, igual criterio que [[03-sonido]] para el overlay de inicio.
 - **Sí:** overlay de nivel completado muestra el puntaje acumulado (`overlayScore`). Razón: pedido explícito del usuario, da continuidad visual respecto al overlay de fin de partida.
