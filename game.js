@@ -273,6 +273,18 @@ function drawBlocks() {
   }
 }
 
+function drawExplosions() {
+  for ( const explosion of state.explosions ) {
+    const elapsed = Date.now() - explosion.startTime;
+    const frameIndex = Math.min(
+      3,
+      Math.floor( elapsed / ( EXPLOSION_DURATION / 4 ) )
+    );
+    const frame = EXPLOSION_FRAMES[ explosion.color ][ frameIndex ];
+    drawFrame( ctx, frame, explosion.x, explosion.y, explosion.width, explosion.height );
+  }
+}
+
 function drawHUD() {
   ctx.fillStyle = '#ffffff';
   ctx.font = '16px sans-serif';
@@ -304,6 +316,7 @@ function draw() {
   ctx.clearRect( 0, 0, canvas.width, canvas.height );
 
   drawBlocks();
+  drawExplosions();
 
   drawSprite( ctx, 'paddle', state.paddle.x, state.paddle.y, state.paddle.width, state.paddle.height );
 
