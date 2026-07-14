@@ -20,6 +20,7 @@ const state = {
   muted: false,
   started: false,
   level: 1,
+  awaitingNextLevel: false,
 };
 
 const LEVELS = [
@@ -251,6 +252,7 @@ function showOverlay() {
 
 function showLevelCompleteOverlay() {
   state.pendingVictory = false;
+  state.awaitingNextLevel = true;
 
   overlayMessage.textContent = `Nivel ${ state.level } completado`;
   overlayScore.textContent = `Puntaje: ${ state.score }`;
@@ -277,6 +279,19 @@ function resetGame() {
 restartButton.addEventListener( 'click', resetGame );
 
 overlay.addEventListener( 'click', () => {
+  if ( state.awaitingNextLevel ) {
+    state.awaitingNextLevel = false;
+    overlay.hidden = true;
+    restartButton.hidden = false;
+
+    state.level += 1;
+    state.blocks = generateBlocks( LEVELS[ state.level - 1 ].rows );
+
+    attachBallToPaddle();
+    setTimeout( launchBall, LAUNCH_DELAY );
+    return;
+  }
+
   if ( state.started ) return;
 
   overlay.hidden = true;
