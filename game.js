@@ -19,7 +19,14 @@ const state = {
   pendingVictory: false,
   muted: false,
   started: false,
+  level: 1,
 };
+
+const LEVELS = [
+  { rows: 6, ballSpeed: 4 },
+  { rows: 7, ballSpeed: 5 },
+  { rows: 8, ballSpeed: 6 },
+];
 
 const MUTE_BUTTON = { x: 10, y: 30, width: 110, height: 20 };
 
