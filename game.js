@@ -253,7 +253,7 @@ function updateBlocks() {
     }
 
     if ( state.blocks.every( ( b ) => !b.alive ) ) {
-      endGame( true );
+      state.pendingVictory = true;
     }
 
     break;
