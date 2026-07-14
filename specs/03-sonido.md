@@ -1,6 +1,6 @@
 # SPEC 03 — Sonido
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** [[01-mvp-jugable]], [[02-explosion-bloques]] (requiere el loop de juego, colisiones y explosiones ya implementados)
 > **Date:** 2026-07-14
 > **Objective:** Agregar sonido de rebote y de rotura de bloques (`ball-bounce.mp3`, `break-sound.mp3`) con un botón de mute persistente, resolviendo la restricción de autoplay del navegador mediante una pantalla de "Click para empezar" antes del primer lanzamiento automático de la bola.
@@ -61,17 +61,17 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Al cargar la página aparece un overlay "Click para empezar" y la bola NO se lanza automáticamente hasta hacer click.
-- [ ] Tras el click en el overlay, la secuencia de inicio (bola separada, espera 1s, cae y rebota) ocurre exactamente igual que antes de este spec.
-- [ ] Cada rebote de la bola contra paredes, techo o pala reproduce `assets/sounds/ball-bounce.mp3`.
-- [ ] Cada bloque destruido reproduce `assets/sounds/break-sound.mp3`, simultáneo a su animación de explosión.
-- [ ] Romper varios bloques en sucesión rápida reproduce sonidos de rotura superpuestos, sin cortarse entre sí.
-- [ ] El HUD muestra un texto "Sonido: ON" / "Sonido: OFF" en la esquina superior izquierda, junto al Score.
-- [ ] Al hacer click sobre ese texto, el estado alterna entre ON y OFF, y los sonidos dejan (o vuelven) a reproducirse en consecuencia.
-- [ ] El estado de mute persiste en `localStorage` bajo la clave `arkanoid:muted:v1`: recargar la página después de mutear mantiene el juego en silencio desde el primer rebote.
-- [ ] Perder una vida y que la bola se relance automáticamente (tras el delay de 1s existente) sigue reproduciendo sonido con normalidad, sin requerir un nuevo click.
-- [ ] Reiniciar la partida (botón de reinicio) no vuelve a mostrar el overlay de "Click para empezar".
-- [ ] No hay errores en la consola del navegador durante toda la secuencia (inicio, rebotes, roturas, mute/unmute, reinicio).
+- [x] Al cargar la página aparece un overlay "Click para empezar" y la bola NO se lanza automáticamente hasta hacer click.
+- [x] Tras el click en el overlay, la secuencia de inicio (bola separada, espera 1s, cae y rebota) ocurre exactamente igual que antes de este spec.
+- [x] Cada rebote de la bola contra paredes, techo o pala reproduce `assets/sounds/ball-bounce.mp3`.
+- [x] Cada bloque destruido reproduce `assets/sounds/break-sound.mp3`, simultáneo a su animación de explosión.
+- [x] Romper varios bloques en sucesión rápida reproduce sonidos de rotura superpuestos, sin cortarse entre sí.
+- [x] El HUD muestra un texto "Sonido: ON" / "Sonido: OFF" en la esquina superior izquierda, junto al Score.
+- [x] Al hacer click sobre ese texto, el estado alterna entre ON y OFF, y los sonidos dejan (o vuelven) a reproducirse en consecuencia.
+- [x] El estado de mute persiste en `localStorage` bajo la clave `arkanoid:muted:v1`: recargar la página después de mutear mantiene el juego en silencio desde el primer rebote.
+- [x] Perder una vida y que la bola se relance automáticamente (tras el delay de 1s existente) sigue reproduciendo sonido con normalidad, sin requerir un nuevo click.
+- [x] Reiniciar la partida (botón de reinicio) no vuelve a mostrar el overlay de "Click para empezar".
+- [x] No hay errores en la consola del navegador durante toda la secuencia (inicio, rebotes, roturas, mute/unmute, reinicio).
 
 ## Decisions
 
