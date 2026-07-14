@@ -10,11 +10,13 @@ const state = {
   paddle: { x: 350, y: 570, width: 100, height: 20 },
   ball: { x: 400, y: 540, dx: 4, dy: -4, radius: 8, launched: false },
   blocks: [],
+  explosions: [],
   lives: 3,
   score: 0,
   highScore: 0,
   gameEnded: false,
   won: false,
+  pendingVictory: false,
 };
 
 const BLOCK_COLS = 10;
@@ -193,8 +195,10 @@ function resetGame() {
   state.score = 0;
   state.lives = 3;
   state.blocks = generateBlocks();
+  state.explosions = [];
   state.gameEnded = false;
   state.won = false;
+  state.pendingVictory = false;
 
   state.ball.launched = false;
   attachBallToPaddle();
@@ -224,6 +228,15 @@ function updateBlocks() {
 
     block.alive = false;
     state.score += BLOCK_SCORE;
+
+    state.explosions.push( {
+      x: block.x,
+      y: block.y,
+      width: block.width,
+      height: block.height,
+      color: block.color,
+      startTime: Date.now(),
+    } );
 
     const overlapLeft = ( ball.x + ball.radius ) - block.x;
     const overlapRight = ( block.x + block.width ) - ( ball.x - ball.radius );
