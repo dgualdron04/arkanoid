@@ -1,6 +1,6 @@
 # SPEC 01 — MVP jugable de Arkanoid
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** Ninguno (primer spec del proyecto)
 > **Date:** 2026-07-14
 > **Objective:** Construir una versión jugable de Arkanoid en una sola pantalla (800×600), con paddle controlado por teclado y mouse simultáneamente, un nivel fijo de bloques (10×6), física de rebote simple, 3 vidas, puntaje básico (10 pts/bloque), high score persistido en localStorage, y un overlay de fin de partida con botón de reinicio.

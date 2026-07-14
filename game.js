@@ -1,0 +1,208 @@
+const canvas = document.getElementById( 'game' );
+const ctx = canvas.getContext( '2d' );
+
+const state = {
+  paddle: { x: 350, y: 570, width: 100, height: 20 },
+  ball: { x: 400, y: 540, dx: 4, dy: -4, radius: 8, launched: false },
+  blocks: [],
+  lives: 3,
+  score: 0,
+  highScore: 0,
+  gameEnded: false,
+  won: false,
+};
+
+const BLOCK_COLS = 10;
+const BLOCK_ROWS = 6;
+const BLOCK_CELL_WIDTH = canvas.width / BLOCK_COLS;
+const BLOCK_CELL_HEIGHT = 28;
+const BLOCK_WIDTH = 72;
+const BLOCK_HEIGHT = 24;
+const BLOCK_TOP_OFFSET = 50;
+const BLOCK_ROW_COLORS = [ 'red', 'yellow', 'green', 'cyan', 'magenta', 'hotpink' ];
+
+function generateBlocks() {
+  const blocks = [];
+  for ( let row = 0; row < BLOCK_ROWS; row++ ) {
+    for ( let col = 0; col < BLOCK_COLS; col++ ) {
+      blocks.push( {
+        x: col * BLOCK_CELL_WIDTH + ( BLOCK_CELL_WIDTH - BLOCK_WIDTH ) / 2,
+        y: BLOCK_TOP_OFFSET + row * BLOCK_CELL_HEIGHT,
+        width: BLOCK_WIDTH,
+        height: BLOCK_HEIGHT,
+        color: BLOCK_ROW_COLORS[ row % BLOCK_ROW_COLORS.length ],
+        alive: true,
+      } );
+    }
+  }
+  return blocks;
+}
+
+state.blocks = generateBlocks();
+
+const PADDLE_SPEED = 6;
+
+const keys = { ArrowLeft: false, ArrowRight: false };
+
+window.addEventListener( 'keydown', ( e ) => {
+  if ( e.key in keys ) keys[ e.key ] = true;
+} );
+
+window.addEventListener( 'keyup', ( e ) => {
+  if ( e.key in keys ) keys[ e.key ] = false;
+} );
+
+canvas.addEventListener( 'mousemove', ( e ) => {
+  const rect = canvas.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  state.paddle.x = mouseX - state.paddle.width / 2;
+  clampPaddle();
+} );
+
+function clampPaddle() {
+  const paddle = state.paddle;
+  if ( paddle.x < 0 ) paddle.x = 0;
+  if ( paddle.x + paddle.width > canvas.width ) paddle.x = canvas.width - paddle.width;
+}
+
+function updatePaddle() {
+  if ( keys.ArrowLeft ) state.paddle.x -= PADDLE_SPEED;
+  if ( keys.ArrowRight ) state.paddle.x += PADDLE_SPEED;
+  clampPaddle();
+}
+
+const BALL_SPEED = 4;
+const BALL_GAP_ABOVE_PADDLE = 30;
+const LAUNCH_DELAY = 1000;
+
+function attachBallToPaddle() {
+  const ball = state.ball;
+  const paddle = state.paddle;
+  ball.x = paddle.x + paddle.width / 2;
+  ball.y = paddle.y - BALL_GAP_ABOVE_PADDLE - ball.radius;
+  ball.dx = 0;
+  ball.dy = 0;
+}
+
+function launchBall() {
+  const ball = state.ball;
+  ball.launched = true;
+  ball.dx = BALL_SPEED;
+  ball.dy = BALL_SPEED;
+}
+
+function updateBall() {
+  const ball = state.ball;
+
+  if ( !ball.launched ) {
+    attachBallToPaddle();
+    return;
+  }
+
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  if ( ball.x - ball.radius < 0 ) {
+    ball.x = ball.radius;
+    ball.dx = -ball.dx;
+  } else if ( ball.x + ball.radius > canvas.width ) {
+    ball.x = canvas.width - ball.radius;
+    ball.dx = -ball.dx;
+  }
+
+  if ( ball.y - ball.radius < 0 ) {
+    ball.y = ball.radius;
+    ball.dy = -ball.dy;
+  }
+
+  const paddle = state.paddle;
+  if (
+    ball.dy > 0 &&
+    ball.y + ball.radius >= paddle.y &&
+    ball.y + ball.radius <= paddle.y + paddle.height &&
+    ball.x >= paddle.x &&
+    ball.x <= paddle.x + paddle.width
+  ) {
+    ball.y = paddle.y - ball.radius;
+    ball.dy = -ball.dy;
+  }
+}
+
+const BLOCK_SCORE = 10;
+
+function circleRectIntersects( circle, rect ) {
+  const closestX = Math.max( rect.x, Math.min( circle.x, rect.x + rect.width ) );
+  const closestY = Math.max( rect.y, Math.min( circle.y, rect.y + rect.height ) );
+  const dx = circle.x - closestX;
+  const dy = circle.y - closestY;
+  return ( dx * dx + dy * dy ) < ( circle.radius * circle.radius );
+}
+
+function updateBlocks() {
+  const ball = state.ball;
+
+  for ( const block of state.blocks ) {
+    if ( !block.alive ) continue;
+    if ( !circleRectIntersects( ball, block ) ) continue;
+
+    block.alive = false;
+    state.score += BLOCK_SCORE;
+
+    const overlapLeft = ( ball.x + ball.radius ) - block.x;
+    const overlapRight = ( block.x + block.width ) - ( ball.x - ball.radius );
+    const overlapTop = ( ball.y + ball.radius ) - block.y;
+    const overlapBottom = ( block.y + block.height ) - ( ball.y - ball.radius );
+
+    const minOverlapX = Math.min( overlapLeft, overlapRight );
+    const minOverlapY = Math.min( overlapTop, overlapBottom );
+
+    if ( minOverlapX < minOverlapY ) {
+      ball.dx = -ball.dx;
+    } else {
+      ball.dy = -ball.dy;
+    }
+
+    break;
+  }
+}
+
+function drawBlocks() {
+  for ( const block of state.blocks ) {
+    if ( !block.alive ) continue;
+    drawSprite( ctx, `block_${ block.color }`, block.x, block.y, block.width, block.height );
+  }
+}
+
+function drawScore() {
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '16px sans-serif';
+  ctx.textBaseline = 'top';
+  ctx.fillText( `Score: ${ state.score }`, 10, 10 );
+}
+
+function draw() {
+  ctx.clearRect( 0, 0, canvas.width, canvas.height );
+
+  drawBlocks();
+
+  drawSprite( ctx, 'paddle', state.paddle.x, state.paddle.y, state.paddle.width, state.paddle.height );
+
+  const ball = state.ball;
+  drawSprite( ctx, 'ball', ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2 );
+
+  drawScore();
+}
+
+function loop() {
+  updatePaddle();
+  updateBall();
+  updateBlocks();
+  draw();
+  requestAnimationFrame( loop );
+}
+
+loadSpritesheet( () => {
+  attachBallToPaddle();
+  setTimeout( launchBall, LAUNCH_DELAY );
+  loop();
+} );
