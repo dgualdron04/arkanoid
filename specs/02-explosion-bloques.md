@@ -1,6 +1,6 @@
 # SPEC 02 — Animación de explosión al destruir bloques
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** [[01-mvp-jugable]] (requiere el sistema de bloques, colisión y puntaje ya implementado)
 > **Date:** 2026-07-14
 > **Objective:** Reemplazar la destrucción instantánea de bloques por una animación de explosión de 4 frames (150ms, usando `EXPLOSION_FRAMES` de `assets/spritesheet.js`) que se reproduce en el lugar del bloque golpeado antes de que desaparezca por completo, soportando múltiples explosiones simultáneas y retrasando el overlay de victoria hasta que la última explosión termine.
@@ -58,15 +58,15 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Al golpear un bloque vivo, este deja de colisionar y de sumar puntaje solo una vez (comportamiento idéntico al actual, sin duplicados).
-- [ ] En el lugar del bloque destruido se reproduce una animación de 4 frames (`EXPLOSION_FRAMES[color]`) durante 150ms, en la misma posición y tamaño que tenía el bloque.
-- [ ] Al finalizar los 150ms, la explosión desaparece por completo (no queda sprite ni frame dibujado en ese lugar).
-- [ ] Es posible romper varios bloques en sucesión rápida y ver múltiples animaciones de explosión superpuestas/simultáneas sin que se interrumpan entre sí.
-- [ ] Durante la animación de explosión, la pala y la bola se siguen moviendo con normalidad (no hay pausa del juego).
-- [ ] Al destruir el último bloque, el overlay de "¡Ganaste!" aparece recién cuando termina la animación de explosión de ese último bloque (~150ms después del golpe), no en el mismo frame del golpe.
-- [ ] El botón de reinicio, tras ganar o perder con explosiones activas o pendientes, deja el estado limpio: no aparecen animaciones de explosión residuales de la partida anterior en la nueva partida.
-- [ ] No se reproduce ningún sonido como parte de esta funcionalidad.
-- [ ] No hay errores en la consola del navegador durante toda la secuencia (romper bloques, ganar, reiniciar).
+- [x] Al golpear un bloque vivo, este deja de colisionar y de sumar puntaje solo una vez (comportamiento idéntico al actual, sin duplicados).
+- [x] En el lugar del bloque destruido se reproduce una animación de 4 frames (`EXPLOSION_FRAMES[color]`) durante 150ms, en la misma posición y tamaño que tenía el bloque.
+- [x] Al finalizar los 150ms, la explosión desaparece por completo (no queda sprite ni frame dibujado en ese lugar).
+- [x] Es posible romper varios bloques en sucesión rápida y ver múltiples animaciones de explosión superpuestas/simultáneas sin que se interrumpan entre sí.
+- [x] Durante la animación de explosión, la pala y la bola se siguen moviendo con normalidad (no hay pausa del juego).
+- [] Al destruir el último bloque, el overlay de "¡Ganaste!" aparece recién cuando termina la animación de explosión de ese último bloque (~150ms después del golpe), no en el mismo frame del golpe.
+- [x] El botón de reinicio, tras ganar o perder con explosiones activas o pendientes, deja el estado limpio: no aparecen animaciones de explosión residuales de la partida anterior en la nueva partida.
+- [x] No se reproduce ningún sonido como parte de esta funcionalidad.
+- [x] No hay errores en la consola del navegador durante toda la secuencia (romper bloques, ganar, reiniciar).
 
 ## Decisions
 

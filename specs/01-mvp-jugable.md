@@ -1,6 +1,6 @@
 # SPEC 01 — MVP jugable de Arkanoid
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** Ninguno (primer spec del proyecto)
 > **Date:** 2026-07-14
 > **Objective:** Construir una versión jugable de Arkanoid en una sola pantalla (800×600), con paddle controlado por teclado y mouse simultáneamente, un nivel fijo de bloques (10×6), física de rebote simple, 3 vidas, puntaje básico (10 pts/bloque), high score persistido en localStorage, y un overlay de fin de partida con botón de reinicio.
@@ -76,19 +76,19 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] La página carga sin errores en la consola y muestra un canvas de 800×600.
-- [ ] La pala se mueve con las flechas del teclado y con el mouse, sin salirse de los límites del canvas.
-- [ ] Al cargar, se ven 60 bloques (10×6) dibujados con sprites del spritesheet.
-- [ ] La bola aparece separada de la pala y, tras 1 segundo, cae y rebota contra ella automáticamente, sin necesidad de click ni tecla.
-- [ ] La bola rebota de forma simple y predecible contra paredes, techo y pala.
-- [ ] Golpear un bloque lo destruye (deja de dibujarse y de colisionar) y suma exactamente 10 puntos al puntaje mostrado en pantalla.
-- [ ] Si la bola cae debajo de la pala, se pierde una vida, el contador de vidas en pantalla baja, y la bola reaparece con el mismo delay de 1 segundo.
-- [ ] Al llegar a 0 vidas, aparece el overlay de "Game Over" con el puntaje final.
-- [ ] Al destruir los 60 bloques, aparece el overlay de "¡Ganaste!" con el puntaje final.
-- [ ] El overlay incluye un botón de reinicio que reinicia la partida (bloques, vidas, puntaje, posición de la bola) sin recargar la página.
-- [ ] El high score se guarda en `localStorage` bajo la clave `arkanoid:highScore:v1` y se muestra en pantalla junto al puntaje actual.
-- [ ] Recargar la página después de superar el high score muestra el nuevo valor persistido.
-- [ ] No se usan sonidos ni animaciones de explosión (`EXPLOSION_FRAMES`) en esta versión.
+- [x] La página carga sin errores en la consola y muestra un canvas de 800×600.
+- [x] La pala se mueve con las flechas del teclado y con el mouse, sin salirse de los límites del canvas.
+- [x] Al cargar, se ven 60 bloques (10×6) dibujados con sprites del spritesheet.
+- [x] La bola aparece separada de la pala y, tras 1 segundo, cae y rebota contra ella automáticamente, sin necesidad de click ni tecla.
+- [x] La bola rebota de forma simple y predecible contra paredes, techo y pala.
+- [x] Golpear un bloque lo destruye (deja de dibujarse y de colisionar) y suma exactamente 10 puntos al puntaje mostrado en pantalla.
+- [x] Si la bola cae debajo de la pala, se pierde una vida, el contador de vidas en pantalla baja, y la bola reaparece con el mismo delay de 1 segundo.
+- [x] Al llegar a 0 vidas, aparece el overlay de "Game Over" con el puntaje final.
+- [x] Al destruir los 60 bloques, aparece el overlay de "¡Ganaste!" con el puntaje final.
+- [x] El overlay incluye un botón de reinicio que reinicia la partida (bloques, vidas, puntaje, posición de la bola) sin recargar la página.
+- [x] El high score se guarda en `localStorage` bajo la clave `arkanoid:highScore:v1` y se muestra en pantalla junto al puntaje actual.
+- [x] Recargar la página después de superar el high score muestra el nuevo valor persistido.
+- [x] No se usan sonidos ni animaciones de explosión (`EXPLOSION_FRAMES`) en esta versión.
 
 ## Decisions
 
