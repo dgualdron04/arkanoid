@@ -263,6 +263,7 @@ function showLevelCompleteOverlay() {
 function resetGame() {
   state.score = 0;
   state.lives = 3;
+  state.level = 1;
   state.blocks = generateBlocks( LEVELS[ state.level - 1 ].rows );
   state.explosions = [];
   state.gameEnded = false;
