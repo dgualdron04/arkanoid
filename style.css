@@ -1,1 +1,54 @@
-/* Arkanoid - estilos (se implementarán en el paso 11) */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #111111;
+  font-family: sans-serif;
+}
+
+#game {
+  grid-area: 1 / 1;
+}
+
+#overlay {
+  grid-area: 1 / 1;
+  width: 800px;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba( 0, 0, 0, 0.75 );
+  color: #ffffff;
+  text-align: center;
+}
+
+#overlay[hidden] {
+  display: none;
+}
+
+#overlay-message {
+  font-size: 48px;
+  margin: 0;
+}
+
+#overlay-score {
+  font-size: 24px;
+  margin: 0;
+}
+
+#restart-button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 4px;
+  background: #4caf50;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#restart-button:hover {
+  background: #43a047;
+}
