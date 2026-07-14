@@ -44,6 +44,27 @@ function generateBlocks() {
 
 state.blocks = generateBlocks();
 
+const HIGH_SCORE_KEY = 'arkanoid:highScore:v1';
+
+function loadHighScore() {
+  try {
+    const stored = localStorage.getItem( HIGH_SCORE_KEY );
+    return stored ? Number( stored ) : 0;
+  } catch ( e ) {
+    return 0;
+  }
+}
+
+function saveHighScore( value ) {
+  try {
+    localStorage.setItem( HIGH_SCORE_KEY, String( value ) );
+  } catch ( e ) {
+    // localStorage no disponible; el high score no persiste esta sesión
+  }
+}
+
+state.highScore = loadHighScore();
+
 const PADDLE_SPEED = 6;
 
 const keys = { ArrowLeft: false, ArrowRight: false };
@@ -152,6 +173,12 @@ function loseLife() {
 function endGame( won ) {
   state.gameEnded = true;
   state.won = won;
+
+  if ( state.score > state.highScore ) {
+    state.highScore = state.score;
+    saveHighScore( state.highScore );
+  }
+
   showOverlay();
 }
 
@@ -216,6 +243,9 @@ function drawHUD() {
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
   ctx.fillText( `Score: ${ state.score }`, 10, 10 );
+
+  ctx.textAlign = 'center';
+  ctx.fillText( `High Score: ${ state.highScore }`, canvas.width / 2, 10 );
 
   ctx.textAlign = 'right';
   ctx.fillText( `Lives: ${ state.lives }`, canvas.width - 10, 10 );
