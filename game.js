@@ -285,6 +285,7 @@ function updateBlocks() {
       color: block.color,
       startTime: Date.now(),
     } );
+    playSound( 'assets/sounds/break-sound.mp3' );
 
     const overlapLeft = ( ball.x + ball.radius ) - block.x;
     const overlapRight = ( block.x + block.width ) - ( ball.x - ball.radius );
@@ -339,6 +340,7 @@ function drawHUD() {
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
   ctx.fillText( `Score: ${ state.score }`, 10, 10 );
+  ctx.fillText( `Sonido: ${ state.muted ? 'OFF' : 'ON' }`, MUTE_BUTTON.x, MUTE_BUTTON.y );
 
   ctx.textAlign = 'center';
   ctx.fillText( `High Score: ${ state.highScore }`, canvas.width / 2, 10 );
