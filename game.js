@@ -72,6 +72,26 @@ function saveHighScore( value ) {
 
 state.highScore = loadHighScore();
 
+const MUTED_KEY = 'arkanoid:muted:v1';
+
+function loadMutedPreference() {
+  try {
+    return localStorage.getItem( MUTED_KEY ) === 'true';
+  } catch ( e ) {
+    return false;
+  }
+}
+
+function saveMutedPreference( value ) {
+  try {
+    localStorage.setItem( MUTED_KEY, String( value ) );
+  } catch ( e ) {
+    // localStorage no disponible; la preferencia de mute no persiste esta sesión
+  }
+}
+
+state.muted = loadMutedPreference();
+
 const PADDLE_SPEED = 6;
 
 const keys = { ArrowLeft: false, ArrowRight: false };
